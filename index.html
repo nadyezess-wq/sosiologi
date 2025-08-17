@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌸 Coquette Fairytale</title>
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<style>
+html, body{
+  margin:0; padding:0;
+  font-family:'Playfair Display', serif;
+  height:100%; width:100%;
+  background:linear-gradient(135deg,#ffe6f0,#fcefff,#e6f0ff);
+  color:#5b3256;
+}
+
+/* 🌸 INTRO */
+#intro{
+  width:100%; height:100vh;
+  background:linear-gradient(180deg,#fff0f6,#f9f0ff);
+  display:flex; flex-direction:column;
+  justify-content:center; align-items:center;
+  text-align:center; position:relative; z-index:10;
+}
+#intro h1{
+  font-size:2.2em;
+  font-family:'Parisienne', cursive;
+  font-weight:400;
+  margin:0 10px;
+  background: linear-gradient(90deg,#ff8ec7,#c9a0ff,#9bd3ff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:shine 6s linear infinite;
+}
+#intro .emoji{ font-size:2.2em; margin:15px; animation:bounce 2s infinite; }
+#tapText{ margin-top:15px; font-size:1em; color:#b57ba6; animation:blink 1.5s infinite; }
+
+@keyframes shine {from{background-position:-200px;} to{background-position:200px;}}
+@keyframes bounce {0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+@keyframes blink {0%,50%{opacity:1;}50%,100%{opacity:0;}}
+
+/* Partikel intro (sparkle) */
+.particle-intro{
+  position:absolute;
+  border-radius:50%;
+  background:rgba(255,182,193,0.9);
+  width:4px; height:4px;
+  animation:floatSparkle linear infinite;
+}
+@keyframes floatSparkle{
+  0%{transform:translateY(100vh) scale(0.5); opacity:0;}
+  50%{opacity:1;}
+  100%{transform:translateY(-20vh) scale(1.2); opacity:0;}
+}
+
+/* MAIN PAGE */
+#main{
+  display:none;
+  width:100%; min-height:100vh;
+  position:relative;
+  background:linear-gradient(180deg,#fff0f6,#e6f0ff);
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:flex-start;
+  padding:40px 20px; box-sizing:border-box;
+}
+
+/* Ornamen (butterfly/flower) */
+.ornamen{
+  position:absolute; z-index:0;
+  animation:floatOrnament linear infinite;
+  font-size:24px; text-align:center;
+}
+@keyframes floatOrnament{
+  0%{transform:translateY(100vh) rotate(0deg) scale(0.8); opacity:0;}
+  50%{opacity:1; transform:translateY(50vh) rotate(180deg) scale(1);}
+  100%{transform:translateY(-20vh) rotate(360deg) scale(0.8); opacity:0;}
+}
+
+/* Header */
+header{
+  font-size:2.2em; font-weight:700;
+  font-family:'Parisienne', cursive;
+  color:#b57ba6;
+  margin-bottom:10px; text-align:center;
+  z-index:1; opacity:0; transform:translateY(-30px);
+  animation:headerSlide 1s forwards;
+}
+.note{
+  font-size:0.9em;
+  color:#8c5a88;
+  margin-bottom:30px;
+  text-align:center;
+  font-style:italic;
+}
+.note {
+  font-size: 0.95em;
+  color: #8c5a88;
+  margin-bottom: 30px;
+  text-align: center;
+  font-style: italic;
+  max-width: 600px;   /* ✅ batas lebar note */
+  line-height: 1.6;   /* ✅ jarak antar baris */
+}
+@keyframes headerSlide{
+  0%{opacity:0; transform:translateY(-30px);}
+  100%{opacity:1; transform:translateY(0);}
+}
+
+/* Card container */
+.card-container{
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap:40px; /* space antar card */
+  z-index:1;
+  max-width:700px;
+  width:100%;
+  justify-items:center;
+}
+
+.article-card{
+  background:rgba(255,182,193,0.15);
+  border:1px solid #ffb6c1;
+  border-radius:16px;
+  padding:15px;
+  box-shadow:0 0 15px rgba(255,182,193,0.3);
+  cursor:pointer; position:relative;
+  overflow:hidden;
+  opacity:0; transform:translateY(20px);
+  transition: all 0.5s ease;
+  min-height:120px; /* lebih kecil */
+  width:85%; max-width:240px; /* lebih kecil */
+}
+.article-card:last-child{
+  grid-column:1 / span 2;
+  justify-self:center;
+}
+.article-card.visible{opacity:1; transform:translateY(0);}
+.article-card:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 25px rgba(201,160,255,0.6);
+}
+.article-card h2{
+  margin-top:0; color:#b57ba6;
+  font-size:1.1em; text-align:center;
+  font-family:'Parisienne', cursive;
+}
+.article-card p{
+  color:#5b3256; font-size:0.85em;
+  text-align:center;
+}
+
+/* FULLSCREEN ARTICLE */
+.article-full{
+  position:fixed; top:50%; left:50%;
+  background:#fff0f6;
+  border:1px solid #ffb6c1;
+  border-radius:20px; padding:20px;
+  box-shadow:0 0 30px rgba(201,160,255,0.5);
+  z-index:30; opacity:0; pointer-events:none;
+  transition: all 0.5s ease;
+  width:80%; max-width:800px; max-height:80%;
+  overflow-y:auto;
+  transform:translate(-50%,-50%) scale(0.9);
+}
+.article-full.show{
+  opacity:1; transform:translate(-50%,-50%) scale(1);
+  pointer-events:auto;
+}
+.close-btn{
+  position:absolute; top:15px; right:20px;
+  font-size:1.5em; cursor:pointer; color:#b57ba6;
+}
+.close-btn:hover{transform:rotate(90deg);}
+.article-full h2{color:#b57ba6; font-family:'Parisienne', cursive;}
+.article-full p{color:#5b3256;}
+</style>
+</head>
+<body>
+<!-- INTRO -->
+<div id="intro">
+   <h1>🌸 Holla-! 🌸</h1>
+   <h1> ✨< Welcome to My Web ✨</h1>
+  <div class="emoji">🦋🌸💌</div>
+  <div id="tapText">Tap to Enter 💖</div>
+</div>
+
+<!-- MAIN PAGE -->
+<div id="main">
+  <header>✨ Demonstrasi Kontekstual ✨</header> 
+  <div class="note">Hello-! Perkenalkan aku Nadine Tiur Mutiara Situmeang, aku dari kelas XII-L disini aku akan menjelaskan apa apa saja sih tugas tugas Sosiologi yang sudah saya kerjakan 💖</div>
+  <div class="card-container">
+    <div class="article-card"><h2>M</h2><p>Mulai Dari Diri 🌸</p></div>
+    <div class="article-card"><h2>E</h2><p>Eksplorasi Konsep 🦢</p></div>
+    <div class="article-card"><h2>R</h2><p>Refleksi Konsep 🦋</p></div>
+    <div class="article-card"><h2>R</h2><p>Ruang Kolaborasi 💌</p></div>
+    <div class="article-card"><h2>Dokumentasi Scrip 5</h2><p>Gallery of Wonders 👑</p></div>
+  </div>
+</div>
+
+<!-- FULLSCREEN ARTICLE -->
+<div id="artikelFull" class="article-full">
+  <div class="close-btn" onclick="closeArticle()">✖</div>
+  <h2 id="artikelTitle"></h2>
+  <p id="artikelContent"></p>
+</div>
+<div id="artikelFull" class="article-full">
+  <div class="close-btn" onclick="closeArticle()">✖</div>
+  <h2 id="artikelTitle"></h2>
+  <p id="artikelContent"></p>
+</div>
+
+<script>
+// Partikel intro (sparkle)
+const intro=document.getElementById('intro');
+for(let i=0;i<50;i++){
+  let p=document.createElement('div');
+  p.classList.add('particle-intro');
+  p.style.left=Math.random()*100+"vw";
+  p.style.animationDuration=(Math.random()*6+4)+"s";
+  intro.appendChild(p);
+}
+
+// Tap intro → main
+intro.addEventListener('click', ()=>{
+  intro.style.display='none';
+  const main=document.getElementById('main');
+  main.style.display='flex';
+
+  // Ornamen (butterfly/flower)
+  for(let i=0;i<20;i++){
+    let f=document.createElement('div');
+    f.classList.add('ornamen');
+    f.style.left=Math.random()*90+"%";
+    f.style.top=Math.random()*80+"%";
+    const icons=["🦋","🌸","🦢","👑","💌"];
+    f.innerText=icons[Math.floor(Math.random()*icons.length)];
+    f.style.animationDuration=(Math.random()*12+6)+"s";
+    main.appendChild(f);
+  }
+
+  // Animasi header & cards
+  const header=document.querySelector('header');
+  header.style.animation='headerSlide 1s forwards';
+  const cards=document.querySelectorAll('.article-card');
+  cards.forEach((card,i)=>{
+    setTimeout(()=>{card.classList.add('visible');}, i*250);
+  });
+});
+
+// Article full screen
+const artikelFull=document.getElementById('artikelFull');
+const artikelTitle=document.getElementById('artikelTitle');
+const artikelContent=document.getElementById('artikelContent');
+const artikelData=[
+  {title:"✨️-Mulai Dari Diri-✨️", content:"Pada tahap pertama yaitu Mulai dari Diri, saya diberikan materi tentang apa itu berubah, perubahan, dan perubahan sosial. Setelah membaca materi tersebut, saya mendapat tugas untuk menjelaskan kembali isi dan pengertian dari materi dengan menggunakan bahasa saya sendiri. Dari tugas ini saya belajar bahwa perubahan adalah sesuatu yang pasti terjadi dalam kehidupan manusia maupun masyarakat. Perubahan bisa terjadi secara cepat maupun lambat, dan penyebabnya bisa berasal dari dalam diri masyarakat sendiri atau dari faktor luar. Dengan mengulang kembali penjelasan materi, saya semakin paham bahwa perubahan sosial adalah bagian penting dari kehidupan sehari-hari yang tidak dapat dihindari."},
+  {title:"🍒-Eksplorasi Konsep-🍒", content:"Tahap kedua adalah Eksplorasi Konsep. Setelah menyelesaikan bagian “Mulai dari Diri”, saya melanjutkan dengan membuat mind map menggunakan konsep Tony Buzan. Dalam mind map tersebut saya diminta untuk menuliskan lima bidang perubahan sosial beserta minimal dua contoh nyata dari masing-masing bidang. Bidang yang saya masukkan yaitu politik, kesehatan, ekonomi, teknologi, dan pendidikan. Contohnya di bidang politik adalah sistem pemilu yang semakin transparan; di bidang kesehatan adanya vaksinasi massal; di bidang ekonomi munculnya e-commerce atau belanja online; di bidang teknologi berkembangnya media sosial; dan di bidang pendidikan adanya sistem pembelajaran daring. Dari tugas ini saya belajar bahwa perubahan sosial tidak hanya ada pada satu aspek saja, melainkan menyebar luas ke berbagai bidang kehidupan dan saling memengaruhi."},
+  {title:"🐚-Refleksi Konsep-🐚", content:"Tahap ketiga adalah Refleksi Konsep. Setelah membuat mind map, saya diberi tugas membuat video untuk menjelaskan isi dari mind map tersebut. Dalam video, saya harus menceritakan secara lebih rinci contoh perubahan sosial yang sudah saya tulis. Misalnya, saya mengambil contoh dari bidang kesehatan, yaitu kebijakan memakai masker pada saat pandemi Covid-19. Sebelum pandemi, masker tidak wajib dipakai masyarakat, tetapi sejak adanya wabah Covid-19, masyarakat diwajibkan memakai masker di tempat umum untuk mengurangi risiko penularan virus. Dari tugas ini saya belajar bahwa perubahan sosial bisa muncul karena adanya keadaan mendesak, serta saya juga terlatih untuk berbicara dan menjelaskan materi secara runtut melalui media video."},
+  {title:"🦋-Ruang Kolaborasi-🦋", content:"Tahap terakhir adalah Ruang Kolaborasi. Pada tahap ini, guru Sosiologi memberikan sebuah link video sebagai bahan pembelajaran. Kami diminta untuk memberi like, menuliskan komentar, lalu melakukan tangkapan layar (screenshot) sebagai bukti. Setelah itu saya bersama teman sebangku ditugaskan membuat poster mengenai “Perubahan Sosial” yang ada dalam video tersebut, sekaligus mencantumkan dua teori perubahan sosial yang sesuai. Poster dan hasil screenshot kemudian digabungkan menjadi satu file untuk dikumpulkan. Dari kegiatan ini saya belajar bagaimana cara bekerja sama, menganalisis isi video, dan menuangkannya dalam bentuk poster yang kreatif dan menarik."},
+  {title:"Dokumentasi Scrip", content:'<img src="https://drive.google.com/drive/folders/1HL3YRrIKV00iO5QB3Xe_zG8ocLSrTPH8"/>'}
+];
+document.querySelectorAll('.article-card').forEach((card,index)=>{
+  card.addEventListener('click', ()=>{
+    artikelTitle.innerText=artikelData[index].title;
+    artikelContent.innerText=artikelData[index].content;
+    artikelFull.classList.add('show');
+    document.body.style.overflow='hidden';
+  });
+});
+function closeArticle(){
+  artikelFull.classList.remove('show');
+  document.body.style.overflow='auto';
+}
+</script>
+</body>
+</html>
